@@ -1,0 +1,34 @@
+# Library configuration. This file is where the "hard to find" knowledge lives.
+# Edit keywords/creators freely; everything downstream is driven from here.
+
+[library]
+dir = "library"               # relative to repo root; absolute paths also fine
+audio_format = "opus"          # opus | m4a | mp3
+audio_quality = "0"            # 0 = best, 9 = worst (yt-dlp -q)
+max_duration = 5400            # skip anything longer than 90 min (seconds)
+
+# Keywords used for ad-hoc search AND era ingestion.
+# The ear-pick/earpick/ear-wax variants are how older niche uploads surface.
+keywords = [
+    "asmr ear cleaning",
+    "ear cleaning asmr no talking",
+    "asmr ear pick",
+    "binaural ear cleaning",
+    "asmr cleaning your ears",
+    "asmr ear cleaning roleplay",
+]
+
+# Era windows for the classics job. One yt-dlp search per keyword per year.
+[eras.classics]
+years = [2012, 2013, 2014, 2015, 2016]
+per_year_results = 30
+
+# Channels you want the full back-catalog of.
+# Format: "https://www.youtube.com/@handle"
+[channels]
+urls = []
+
+# Known-good direct URLs (from Google site:youtube.com searches, Reddit
+# nostalgia threads, era playlists). These skip search entirely.
+[seeds]
+urls = []
