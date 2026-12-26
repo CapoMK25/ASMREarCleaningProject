@@ -13,7 +13,6 @@ from pathlib import Path
 import yt_dlp
 
 from .config import load_config
-from .library import sidecar_path, target_path, write_sidecar
 
 BASE_OPTS = {
     "quiet": True,

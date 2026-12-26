@@ -9,6 +9,12 @@ dependencies = [
     "rich>=13.9.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+
 [project.scripts]
 asmr = "asmrlib.cli:app"
 
