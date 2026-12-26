@@ -26,6 +26,8 @@ This project is a personal, non-commercial tool. It is a downloader/indexer for 
 
 Local-first, cloud-synced. The cloud layer exists for remote access and as a real backend/DevOps exercise — it is not required for day-one use.
 
+![AWS architecture diagram](asmr-ear-cleaning/aws-architecture.png)
+
 ```javascript
             ┌─────────────────────────────┐
             │  Config (TOML)              │
