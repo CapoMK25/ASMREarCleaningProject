@@ -1,0 +1,46 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Build & packaging artifacts
+*.egg-info/
+build/
+dist/
+.eggs/
+pip-wheel-metadata/
+
+# Testing / type-checking caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter (in case of notebooks later)
+.ipynb_checkpoints/
+
+# The downloaded library — media, sidecars, SQLite index, yt-dlp archive
+# (never commit hundreds of MB of downloaded content to git)
+library/
+*.db
+*.db-journal
+
+# Logs
+*.log
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Env/secrets (if you add local config secrets later)
+.env
+.env.*
+!.env.example

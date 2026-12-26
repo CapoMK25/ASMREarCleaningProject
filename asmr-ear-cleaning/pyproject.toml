@@ -1,0 +1,20 @@
+[project]
+name = "asmr-ear-cleaning"
+version = "0.1.0"
+description = "Personal audio-first ASMR ear cleaning library. Personal, non-commercial use."
+requires-python = ">=3.11"
+dependencies = [
+    "yt-dlp>=2024.10.7",
+    "typer>=0.12.5",
+    "rich>=13.9.0",
+]
+
+[project.scripts]
+asmr = "asmrlib.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["asmrlib"]
