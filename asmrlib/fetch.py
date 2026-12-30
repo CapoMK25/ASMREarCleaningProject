@@ -13,6 +13,7 @@ from pathlib import Path
 import yt_dlp
 
 from .config import load_config
+from .library import write_sidecar
 
 BASE_OPTS = {
     "quiet": True,
@@ -62,15 +63,17 @@ def ingest_url(url: str, library_dir: Path, date_after: int | None = None,
 
     new_items = []
 
-    def on_progress(d):
+    def post_hook(d):
         if d["status"] == "finished":
-            new_items.append(d["info_dict"])
+            info = d.get("info_dict", {})
+            fp = info.get("filepath")
+            if fp and Path(fp).exists():
+                write_sidecar(Path(fp).resolve(), info, library_dir.resolve())
+                new_items.append(info)
 
-    opts["progress_hooks"] = [on_progress]
-
+    opts["postprocessor_hooks"] = [post_hook]
     with yt_dlp.YoutubeDL(opts) as ydl:
         ydl.download([url])
-
     return new_items
 
 
