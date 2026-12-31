@@ -34,7 +34,8 @@ def fetch(query: str = typer.Argument(..., help="Keyword, ytsearchN:..., or URL"
     if not query.startswith(("http", "ytsearch", "ytsearchdate")):
         query = f"ytsearch20:{query}"
     items = fetch_mod.ingest_url(query, _library_dir())
-    rprint(f"[green]Ingested {len(items)} items.[/green]")
+    n = index_mod.rebuild(_library_dir())
+    rprint(f"[green]Ingested {len(items)} items. Indexed {n} videos.[/green]")
 
 
 @app.command("fetch-era")
@@ -46,7 +47,8 @@ def fetch_era(year: int = typer.Argument(..., help="Era year, e.g. 2013")):
         cfg["eras"]["classics"]["per_year_results"],
         _library_dir(),
     )
-    rprint(f"[green]Era {year}: {n} items ingested.[/green]")
+    m = index_mod.rebuild(_library_dir())
+    rprint(f"[green]Era {year}: {n} items ingested. Indexed {m} videos.[/green]")
 
 
 @app.command()
@@ -58,7 +60,8 @@ def classics():
         total += fetch_mod.ingest_era(
             year, cfg["keywords"], era["per_year_results"], _library_dir()
         )
-    rprint(f"[green]Classics pass complete: {total} items.[/green]")
+    m = index_mod.rebuild(_library_dir())
+    rprint(f"[green]Classics pass complete: {total} items. Indexed {m} videos.[/green]")
 
 
 @app.command()
@@ -69,7 +72,8 @@ def channels():
         rprint("[yellow]No channels configured. Add urls to config/library.toml[/yellow]")
         raise typer.Exit()
     n = fetch_mod.ingest_channels(_library_dir(), urls)
-    rprint(f"[green]Channels: {n} items.[/green]")
+    m = index_mod.rebuild(_library_dir())
+    rprint(f"[green]Channels: {n} items. Indexed {m} videos.[/green]")
 
 
 @app.command()
@@ -80,7 +84,8 @@ def seeds():
         rprint("[yellow]No seeds configured. Add urls to config/library.toml[/yellow]")
         raise typer.Exit()
     n = fetch_mod.ingest_seeds(_library_dir(), urls)
-    rprint(f"[green]Seeds: {n} items.[/green]")
+    m = index_mod.rebuild(_library_dir())
+    rprint(f"[green]Seeds: {n} items. Indexed {m} videos.[/green]")
 
 
 @app.command()
