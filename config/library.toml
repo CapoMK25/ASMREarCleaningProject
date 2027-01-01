@@ -16,12 +16,12 @@ keywords = [
 dir = "library"               # relative to repo root; absolute paths also fine
 audio_format = "opus"          # opus | m4a | mp3
 audio_quality = "0"            # 0 = best, 9 = worst (yt-dlp -q)
-max_duration = 5400            # skip anything longer than 90 min (seconds)
+max_duration = 3600            # skip anything longer than 90 min (seconds)
 
 # Era windows for the classics job. One yt-dlp search per keyword per year.
 [eras.classics]
 years = [2012, 2013, 2014, 2015, 2016]
-per_year_results = 30
+per_year_results = 8
 
 # Channels you want the full back-catalog of.
 # Format: "https://www.youtube.com/@handle"
