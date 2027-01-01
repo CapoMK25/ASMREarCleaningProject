@@ -55,11 +55,21 @@ def ingest_url(url: str, library_dir: Path, date_after: int | None = None,
         return None
 
     opts = _ydl_opts(library_dir, cfg["library"]["audio_format"])
-    opts["match_filter"] = duration_filter
     if date_after:
-        opts["dateafter"] = datetime_from(date_after)
+        opts["dateafter"] = f"{date_after}0101"
     if date_before:
-        opts["datebefore"] = datetime_from(date_before)
+        opts["datebefore"] = f"{date_before}1231"
+
+    def era_filter(info, *, incomplete):
+        ud = info.get("upload_date") or ""
+        if len(ud) == 8:
+            if date_after and ud < f"{date_after}0101":
+                return "skipped: before era"
+            if date_before and ud > f"{date_before}1231":
+                return "skipped: after era"
+        return duration_filter(info, incomplete)
+
+    opts["match_filter"] = era_filter
 
     new_items = []
 
@@ -74,7 +84,12 @@ def ingest_url(url: str, library_dir: Path, date_after: int | None = None,
     opts["postprocessor_hooks"] = [post_hook]
     with yt_dlp.YoutubeDL(opts) as ydl:
         ydl.download([url])
-    return new_items
+    seen, unique = set(), []
+    for it in new_items:
+        if it["id"] not in seen:
+            seen.add(it["id"])
+            unique.append(it)
+    return unique
 
 
 def datetime_from(n: int) -> _dt.datetime:

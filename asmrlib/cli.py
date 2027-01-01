@@ -65,13 +65,13 @@ def classics():
 
 
 @app.command()
-def channels():
+def channels(before: int = typer.Option(None, "--before", help="Only ingest videos uploaded on or before this year")):
     cfg = load_config()
     urls = cfg.get("channels", {}).get("urls", [])
     if not urls:
         rprint("[yellow]No channels configured. Add urls to config/library.toml[/yellow]")
         raise typer.Exit()
-    n = fetch_mod.ingest_channels(_library_dir(), urls)
+    n = fetch_mod.ingest_channels(_library_dir(), urls, date_before=before)
     m = index_mod.rebuild(_library_dir())
     rprint(f"[green]Channels: {n} items. Indexed {m} videos.[/green]")
 
